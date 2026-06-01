@@ -1,0 +1,29 @@
+# Entornos virtuales
+venv/
+.venv/
+env/
+ENV/
+
+# Archivos de configuración con credenciales sensibles
+.env
+.env.*
+
+# Sesiones de WhatsApp / Códigos QR / Datos dinámicos
+whatsapp_session/
+jarvis_db.json
+
+# Cache de Python y compilados
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Archivos de registro y depuración
+*.log
+*debug.html
+
+# Compilación de ejecutables y empaquetado (PyInstaller, etc.)
+build/
+dist/
+*.exe

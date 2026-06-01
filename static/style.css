@@ -1,0 +1,891 @@
+/* ==========================================
+   J.A.R.V.I.S. HUD GLASSMORPHIC DESIGN SYSTEM
+   ========================================== */
+
+:root {
+    /* Color del tema activo (Cian por defecto) */
+    --theme-primary: #00e5ff;
+    --theme-primary-rgb: 0, 229, 255;
+    --theme-primary-glow: rgba(0, 229, 255, 0.8);
+
+    --neon-blue: #00e5ff;
+    --neon-blue-rgb: 0, 229, 255;
+    --neon-blue-glow: rgba(0, 229, 255, 0.8);
+    
+    --neon-green: #00ff66;
+    --neon-green-rgb: 0, 255, 102;
+    --neon-green-glow: rgba(0, 255, 102, 0.8);
+    
+    --neon-gold: #ffaa00;
+    --neon-gold-rgb: 255, 170, 0;
+    --neon-gold-glow: rgba(255, 170, 0, 0.8);
+    
+    --neon-purple: #d400ff;
+    --neon-purple-rgb: 212, 0, 255;
+    --neon-purple-glow: rgba(212, 0, 255, 0.8);
+
+    --neon-red: #ff2a2a;
+    --neon-red-rgb: 255, 42, 42;
+    --neon-red-glow: rgba(255, 42, 42, 0.8);
+}
+
+/* Sobreescritura de variables según el tema seleccionado */
+.jarvis-hud-container.theme-cyan {
+    --theme-primary: var(--neon-blue);
+    --theme-primary-rgb: var(--neon-blue-rgb);
+    --theme-primary-glow: var(--neon-blue-glow);
+}
+.jarvis-hud-container.theme-red {
+    --theme-primary: var(--neon-red);
+    --theme-primary-rgb: var(--neon-red-rgb);
+    --theme-primary-glow: var(--neon-red-glow);
+}
+.jarvis-hud-container.theme-green {
+    --theme-primary: var(--neon-green);
+    --theme-primary-rgb: var(--neon-green-rgb);
+    --theme-primary-glow: var(--neon-green-glow);
+}
+.jarvis-hud-container.theme-gold {
+    --theme-primary: var(--neon-gold);
+    --theme-primary-rgb: var(--neon-gold-rgb);
+    --theme-primary-glow: var(--neon-gold-glow);
+}
+.jarvis-hud-container.theme-purple {
+    --theme-primary: var(--neon-purple);
+    --theme-primary-rgb: var(--neon-purple-rgb);
+    --theme-primary-glow: var(--neon-purple-glow);
+}
+
+/* Transparencia absoluta del fondo (Click-through nativo) */
+html, body {
+    background-color: transparent !important;
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Outfit', sans-serif;
+    user-select: none;
+}
+
+/* Contenedor Flotante del HUD Principal */
+.jarvis-hud-container {
+    position: relative;
+    width: 920px;
+    height: 560px;
+    background: linear-gradient(135deg, rgba(8, 22, 40, 0.65) 0%, rgba(4, 12, 24, 0.85) 100%);
+    backdrop-filter: blur(14px) saturate(120%);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.25);
+    border-radius: 16px;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6), 
+        0 0 35px rgba(var(--theme-primary-rgb), 0.15), 
+        inset 0 0 20px rgba(var(--theme-primary-rgb), 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #ffffff;
+    transition: border-color 0.8s ease, box-shadow 0.8s ease, width 0.5s cubic-bezier(0.19, 1, 0.22, 1), height 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Cabecera Superior Metálica y Arrastrable */
+.hud-header {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: linear-gradient(90deg, rgba(12, 24, 44, 0.85) 0%, rgba(20, 40, 72, 0.95) 50%, rgba(12, 24, 44, 0.85) 100%);
+    border-bottom: 2px solid rgba(var(--theme-primary-rgb), 0.4);
+    box-shadow: 0 3px 15px rgba(var(--theme-primary-rgb), 0.15);
+    position: relative;
+    -webkit-app-region: drag; /* Permite arrastrar la ventana */
+}
+
+/* Estilos de Marca en Encabezado */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    -webkit-app-region: no-drag;
+}
+
+.header-line-center {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, rgba(var(--theme-primary-rgb), 0.4), transparent);
+    margin-right: 20px;
+}
+
+.hud-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: #ffffff;
+    text-align: center;
+    padding-left: 12px; /* Compensar espaciado de letras */
+    text-shadow: 
+        0 0 10px rgba(var(--theme-primary-rgb), 0.8), 
+        0 0 20px rgba(var(--theme-primary-rgb), 0.3);
+}
+
+/* Botones de Control en la Esquina Superior Derecha */
+.window-controls {
+    display: flex;
+    gap: 8px;
+    margin-left: 20px;
+    -webkit-app-region: no-drag; /* Desactiva arrastre sobre botones */
+}
+
+.win-btn {
+    background: rgba(2, 12, 27, 0.4);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.3);
+    color: var(--theme-primary);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.win-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px rgba(var(--theme-primary-rgb), 0.6);
+    border-color: rgba(var(--theme-primary-rgb), 0.7);
+}
+
+.win-btn.close:hover {
+    background-color: rgba(255, 50, 50, 0.3);
+    border-color: #ff3232;
+    color: #ff3232;
+    box-shadow: 0 0 12px rgba(255, 50, 50, 0.6);
+}
+
+.win-btn.minimize:hover {
+    background-color: rgba(255, 170, 0, 0.3);
+    border-color: #ffaa00;
+    color: #ffaa00;
+    box-shadow: 0 0 12px rgba(255, 170, 0, 0.6);
+}
+
+.win-btn.settings:hover {
+    background-color: rgba(var(--theme-primary-rgb), 0.2);
+    border-color: var(--theme-primary);
+    color: var(--theme-primary);
+    box-shadow: 0 0 12px rgba(var(--theme-primary-rgb), 0.6);
+}
+
+/* Grid Central */
+.hud-grid {
+    display: flex;
+    flex: 1;
+    padding: 24px 36px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Columnas Izquierda y Derecha */
+.hud-col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 260px;
+    z-index: 2;
+}
+
+.hud-col.center {
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+}
+
+.globe-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 300px;
+    height: 300px;
+}
+
+/* Tarjetas de Control (Glassmorphism) */
+.hud-card {
+    background: linear-gradient(135deg, rgba(2, 12, 27, 0.5) 0%, rgba(4, 26, 52, 0.3) 100%);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.18);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.3), 
+        inset 0 0 15px rgba(var(--theme-primary-rgb), 0.05);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+}
+
+.hud-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background-color: var(--theme-primary);
+    opacity: 0.5;
+    transition: opacity 0.3s, background-color 0.8s;
+}
+
+.hud-card:hover {
+    border-color: rgba(var(--theme-primary-rgb), 0.5);
+    box-shadow: 
+        0 12px 30px rgba(var(--theme-primary-rgb), 0.18), 
+        inset 0 0 20px rgba(var(--theme-primary-rgb), 0.08);
+    transform: translateY(-4px) scale(1.02);
+}
+
+.hud-card:hover::before {
+    opacity: 1;
+}
+
+/* Colores de Tarjetas por estado o elemento */
+#card-domestico:hover { border-color: rgba(var(--theme-primary-rgb), 0.5); }
+#card-redes:hover { border-color: rgba(var(--theme-primary-rgb), 0.5); }
+#card-perifericos:hover { border-color: rgba(var(--theme-primary-rgb), 0.5); }
+#card-memoria:hover { border-color: rgba(var(--theme-primary-rgb), 0.5); }
+
+.card-icon {
+    color: var(--theme-primary);
+    filter: drop-shadow(0 0 5px rgba(var(--theme-primary-rgb), 0.5));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.8s, filter 0.8s;
+}
+
+.card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card-status {
+    font-family: 'Outfit', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #00ff66;
+    text-shadow: 0 0 5px rgba(0, 255, 102, 0.3);
+}
+
+/* Pie de Página Superior a lo Común */
+.hud-footer {
+    height: 125px;
+    border-top: 1px solid rgba(var(--theme-primary-rgb), 0.15);
+    background: rgba(4, 10, 20, 0.4);
+    position: relative;
+    padding: 12px 24px 8px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo Market a la Izquierda */
+.market-logo {
+    position: absolute;
+    left: 36px;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: default;
+}
+
+.market-triangle {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4));
+}
+
+.market-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+}
+
+/* Estado de Animación en el Centro */
+.status-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--theme-primary);
+    box-shadow: 0 0 8px var(--theme-primary-glow);
+    display: inline-block;
+    animation: pulseDot 1.6s infinite ease-in-out;
+}
+
+#status-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--theme-primary);
+    text-shadow: 0 0 6px var(--theme-primary-glow);
+}
+
+.center-sub-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: rgba(var(--theme-primary-rgb), 0.5);
+    margin-top: -2px;
+    margin-bottom: 4px;
+}
+
+/* Contenedor de Ondas de Voz */
+.wave-container {
+    width: 480px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+/* Placa del Sistema en el Centro Inferior */
+.footer-note-container {
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.25);
+    background: rgba(2, 12, 27, 0.6);
+    padding: 3px 20px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 8px rgba(var(--theme-primary-rgb), 0.1);
+    z-index: 2;
+}
+
+.footer-note {
+    font-family: 'Outfit', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    color: rgba(var(--theme-primary-rgb), 0.85);
+}
+
+/* ==================== CONFIGURACIÓN DINÁMICA POR ESTADO ==================== */
+
+/* 1. IDLE (Azul Neon) */
+.jarvis-hud-container.idle {
+    border-color: rgba(0, 229, 255, 0.25);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6), 
+        0 0 35px rgba(0, 229, 255, 0.15), 
+        inset 0 0 20px rgba(0, 229, 255, 0.08);
+}
+.jarvis-hud-container.idle .status-dot {
+    background-color: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue-glow);
+}
+.jarvis-hud-container.idle #status-text {
+    color: var(--neon-blue);
+    text-shadow: 0 0 8px var(--neon-blue-glow);
+}
+
+/* 2. LISTENING (Verde Neon) */
+.jarvis-hud-container.listening {
+    border-color: rgba(0, 255, 102, 0.35);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6), 
+        0 0 45px rgba(0, 255, 102, 0.25), 
+        inset 0 0 25px rgba(0, 255, 102, 0.12);
+}
+.jarvis-hud-container.listening .status-dot {
+    background-color: var(--neon-green);
+    box-shadow: 0 0 12px var(--neon-green-glow);
+}
+.jarvis-hud-container.listening #status-text {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green-glow);
+}
+.jarvis-hud-container.listening .hud-card {
+    border-color: rgba(0, 255, 102, 0.22);
+}
+.jarvis-hud-container.listening .card-icon {
+    color: var(--neon-green);
+    filter: drop-shadow(0 0 6px rgba(0, 255, 102, 0.6));
+}
+
+/* 3. PROCESSING (Dorado Neon) */
+.jarvis-hud-container.processing {
+    border-color: rgba(255, 170, 0, 0.35);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6), 
+        0 0 40px rgba(255, 170, 0, 0.22), 
+        inset 0 0 20px rgba(255, 170, 0, 0.1);
+}
+.jarvis-hud-container.processing .status-dot {
+    background-color: var(--neon-gold);
+    box-shadow: 0 0 12px var(--neon-gold-glow);
+}
+.jarvis-hud-container.processing #status-text {
+    color: var(--neon-gold);
+    text-shadow: 0 0 10px var(--neon-gold-glow);
+}
+.jarvis-hud-container.processing .card-icon {
+    color: var(--neon-gold);
+    filter: drop-shadow(0 0 6px rgba(255, 170, 0, 0.6));
+}
+
+/* 4. SPEAKING (Púrpura Neon) */
+.jarvis-hud-container.speaking {
+    border-color: rgba(212, 0, 255, 0.35);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6), 
+        0 0 45px rgba(212, 0, 255, 0.25), 
+        inset 0 0 25px rgba(212, 0, 255, 0.12);
+}
+.jarvis-hud-container.speaking .status-dot {
+    background-color: var(--neon-purple);
+    box-shadow: 0 0 12px var(--neon-purple-glow);
+}
+.jarvis-hud-container.speaking #status-text {
+    color: var(--neon-purple);
+    text-shadow: 0 0 10px var(--neon-purple-glow);
+}
+.jarvis-hud-container.speaking .card-icon {
+    color: var(--neon-purple);
+    filter: drop-shadow(0 0 6px rgba(212, 0, 255, 0.6));
+}
+
+/* ==================== ANIMACIONES ==================== */
+
+@keyframes pulseDot {
+    0% { transform: scale(0.9); opacity: 0.65; }
+    50% { transform: scale(1.25); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.65; }
+}
+
+/* ==================== ESTILOS ADICIONALES PREMIUM ==================== */
+
+/* Logo SVG Animado */
+.jarvis-core-logo {
+    display: inline-block;
+    vertical-align: middle;
+    filter: drop-shadow(0 0 5px var(--theme-primary-glow));
+    transition: filter 0.5s ease;
+    border-radius: 50%;
+    animation: breatheLogoGlow 3s infinite ease-in-out;
+}
+
+/* Animación de respiración con brillo de neón para el logo del reactor */
+@keyframes breatheLogoGlow {
+    0% { 
+        filter: drop-shadow(0 0 4px var(--theme-primary-glow)) brightness(0.95); 
+    }
+    50% { 
+        filter: drop-shadow(0 0 12px var(--theme-primary-glow)) brightness(1.15); 
+    }
+    100% { 
+        filter: drop-shadow(0 0 4px var(--theme-primary-glow)) brightness(0.95); 
+    }
+}
+
+/* Panel de Configuración - Modal Glassmorphic Interno */
+.settings-modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 10, 22, 0.6);
+    backdrop-filter: blur(14px) saturate(120%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 0.4s ease;
+    border-radius: inherit; /* Hereda los bordes redondeados del contenedor HUD */
+}
+
+.settings-modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.settings-content {
+    width: 90%;
+    max-width: 400px;
+    max-height: 85%;
+    background: linear-gradient(135deg, rgba(8, 22, 40, 0.9) 0%, rgba(4, 12, 24, 0.98) 100%);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.35);
+    border-radius: 12px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(var(--theme-primary-rgb), 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Permite scroll vertical en modo flotante compacto */
+    transform: scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Scrollbar premium personalizado para el panel de configuración */
+.settings-content::-webkit-scrollbar {
+    width: 4px;
+}
+.settings-content::-webkit-scrollbar-track {
+    background: rgba(2, 12, 27, 0.2);
+}
+.settings-content::-webkit-scrollbar-thumb {
+    background: var(--theme-primary);
+    border-radius: 2px;
+}
+
+.settings-modal.active .settings-content {
+    transform: scale(1);
+}
+
+.settings-header {
+    height: 48px;
+    background: rgba(12, 24, 44, 0.85);
+    border-bottom: 1.5px solid rgba(var(--theme-primary-rgb), 0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    transition: border-color 0.5s ease;
+}
+
+.settings-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(var(--theme-primary-rgb), 0.6);
+    margin: 0;
+}
+
+.settings-close {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.settings-close:hover {
+    color: var(--theme-primary);
+    transform: scale(1.1);
+}
+
+.settings-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Radio buttons como Toggle Group */
+.toggle-group {
+    display: flex;
+    gap: 12px;
+}
+
+.toggle-option {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+}
+
+.toggle-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.radio-label {
+    display: block;
+    text-align: center;
+    background: rgba(2, 12, 27, 0.6);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.2);
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.75);
+    transition: all 0.3s ease;
+}
+
+.toggle-option input:checked + .radio-label {
+    background: rgba(var(--theme-primary-rgb), 0.15);
+    border-color: var(--theme-primary);
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(var(--theme-primary-rgb), 0.25);
+}
+
+.toggle-option:hover .radio-label {
+    border-color: rgba(var(--theme-primary-rgb), 0.5);
+    color: #ffffff;
+}
+
+/* Swatches de Color */
+.color-swatches {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+}
+
+.swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.swatch:hover {
+    transform: scale(1.2);
+}
+
+.swatch.active {
+    border-color: #ffffff;
+    transform: scale(1.15);
+    box-shadow: 0 0 15px currentColor;
+}
+
+/* Switch container */
+.switch-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    gap: 12px;
+}
+
+.switch-container input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    width: 36px;
+    height: 18px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    position: relative;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 10px;
+    width: 10px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.switch-container input:checked + .slider {
+    background-color: rgba(var(--theme-primary-rgb), 0.3);
+    border-color: var(--theme-primary);
+}
+
+.switch-container input:checked + .slider::before {
+    transform: translateX(18px);
+    background-color: var(--theme-primary);
+    box-shadow: 0 0 5px var(--theme-primary);
+}
+
+.switch-text {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.settings-footer {
+    height: 32px;
+    background: rgba(2, 12, 27, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-note {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* Override de colores dinámicos si se deshabilita la opción */
+.jarvis-hud-container.static-colors.idle,
+.jarvis-hud-container.static-colors.listening,
+.jarvis-hud-container.static-colors.processing,
+.jarvis-hud-container.static-colors.speaking {
+    border-color: rgba(var(--theme-primary-rgb), 0.35);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6), 
+        0 0 35px rgba(var(--theme-primary-rgb), 0.2), 
+        inset 0 0 20px rgba(var(--theme-primary-rgb), 0.1);
+}
+
+.jarvis-hud-container.static-colors.idle .status-dot,
+.jarvis-hud-container.static-colors.listening .status-dot,
+.jarvis-hud-container.static-colors.processing .status-dot,
+.jarvis-hud-container.static-colors.speaking .status-dot {
+    background-color: var(--theme-primary);
+    box-shadow: 0 0 10px var(--theme-primary-glow);
+}
+
+.jarvis-hud-container.static-colors.idle #status-text,
+.jarvis-hud-container.static-colors.listening #status-text,
+.jarvis-hud-container.static-colors.processing #status-text,
+.jarvis-hud-container.static-colors.speaking #status-text {
+    color: var(--theme-primary);
+    text-shadow: 0 0 8px var(--theme-primary-glow);
+}
+
+.jarvis-hud-container.static-colors.idle .card-icon,
+.jarvis-hud-container.static-colors.listening .card-icon,
+.jarvis-hud-container.static-colors.processing .card-icon,
+.jarvis-hud-container.static-colors.speaking .card-icon {
+    color: var(--theme-primary);
+    filter: drop-shadow(0 0 6px var(--theme-primary-glow));
+}
+
+/* ==================== CONFIGURACIÓN DE MODO FLOTANTE ==================== */
+
+.jarvis-hud-container.floating-mode {
+    width: 320px;
+    height: 340px;
+    border-radius: 20px;
+}
+
+.jarvis-hud-container.floating-mode .hud-col.left,
+.jarvis-hud-container.floating-mode .hud-col.right {
+    display: none !important;
+}
+
+.jarvis-hud-container.floating-mode .header-line-center,
+.jarvis-hud-container.floating-mode .market-logo,
+.jarvis-hud-container.floating-mode .footer-note-container,
+.jarvis-hud-container.floating-mode .center-sub-title {
+    display: none !important;
+}
+
+.jarvis-hud-container.floating-mode .hud-grid {
+    justify-content: center;
+    padding: 12px;
+}
+
+.jarvis-hud-container.floating-mode .hud-col.center {
+    flex: 1;
+}
+
+.jarvis-hud-container.floating-mode .globe-wrapper {
+    width: 200px;
+    height: 200px;
+}
+
+.jarvis-hud-container.floating-mode #globe-canvas {
+    width: 190px !important;
+    height: 190px !important;
+}
+
+.jarvis-hud-container.floating-mode .hud-footer {
+    height: 85px;
+    padding: 10px 15px;
+    justify-content: center;
+    gap: 8px;
+    border-top: 1px solid rgba(var(--theme-primary-rgb), 0.1);
+}
+
+.jarvis-hud-container.floating-mode .wave-container {
+    width: 260px;
+    height: 24px;
+}
+
+.jarvis-hud-container.floating-mode #wave-canvas {
+    width: 260px !important;
+    height: 24px !important;
+}
+
+.jarvis-hud-container.floating-mode .hud-header {
+    padding: 0 16px;
+    height: 44px;
+    border-bottom: 1.5px solid rgba(var(--theme-primary-rgb), 0.3);
+}
+
+.jarvis-hud-container.floating-mode .hud-title {
+    font-size: 15px;
+    letter-spacing: 5px;
+    margin: 0;
+}
